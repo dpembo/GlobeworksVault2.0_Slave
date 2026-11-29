@@ -1,0 +1,37 @@
+name: Vault2Slave
+main: com.globeworks.vaultslave.Vault2SlavePlugin
+version: 1.0.0
+api-version: 1.13
+description: Lobby read-only economy; writes forwarded to earth via MySQL
+softdepend: [PlaceholderAPI]
+commands:
+  balance:
+    description: Show your balance (read from shared MySQL)
+    usage: /balance
+    aliases: [bal, dinero]
+  vault:
+    description: Vault2Slave read-only commands
+    usage: /vault [top|balance]
+    aliases: [v, vault2slave]
+  pay:
+    description: Disabled on lobby — use earth
+    usage: /pay
+    aliases: [pagar]
+  loan:
+    description: Disabled on lobby — use earth
+    usage: /loan
+    aliases: [prestamo]
+  eco:
+    description: Disabled on lobby — earth only
+    usage: /eco
+    aliases: [economy, economia]
+  vaultop:
+    description: Show top balances (read-only)
+    usage: /vaultop [page]
+permissions:
+  vault.balance:
+    default: true
+  vault.top:
+    default: true
+  vault.use:
+    default: true

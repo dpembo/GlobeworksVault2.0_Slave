@@ -1,0 +1,76 @@
+# Vault2Slave — lobby / read-mostly economy
+# Reads balances from the same MySQL as earth (GlobeworksVault2.0 primary).
+# deposit/withdraw from other plugins are forwarded via vault_rpc_queue.
+
+language: en
+server_name: lobby
+
+currency:
+  singular: dollar
+  plural: dollars
+  symbol: "$"
+  position: suffix
+  space: true
+
+storage:
+  mysql:
+    host: localhost
+    port: 3306
+    database: vault
+    username: root
+    password: ""
+    pool_size: 5
+    # HikariCP pool timings (milliseconds). Flat keys below are supported.
+    connection_timeout: 5000
+    idle_timeout: 540000
+    max_lifetime: 540000
+    # Or nested form (takes precedence if set):
+    # pool:
+    #   max: 5
+    #   min_idle: 1
+    #   connection_timeout_ms: 5000
+    #   idle_timeout_ms: 540000
+    #   max_lifetime_ms: 540000
+    # params: "useSSL=false&serverTimezone=UTC"
+
+# Short TTL cache for getBalance (milliseconds). 0 = always hit MySQL.
+cache:
+  ttl_ms: 1500
+
+rpc:
+  # Max time to wait for earth to process a write (ms). Default 2 minutes.
+  timeout_ms: 120000
+  # How often to poll queue status while waiting (ms).
+  poll_ms: 250
+  # If primary heartbeat is older than this, reject writes immediately (ms).
+  heartbeat_stale_ms: 15000
+
+# Vault API provider name (shown by /vault-info style plugins)
+economy:
+  name: Vault2Slave
+
+# PlaceholderAPI expansion identifiers → %vault_*% and %vault2_*%
+placeholders:
+  identifiers:
+    - vault
+    - vault2
+
+messages:
+  # Chat tag prepended to player-facing messages (& color codes)
+  prefix: "&bVault2Slave&7»"
+  help_header: "&7(lobby read-only)"
+  help_line_balance: "&7  /balance"
+  help_line_top: "&7  /vault top [page]"
+  help_line_balance_cmd: "&7  /vault balance [player]"
+  help_writes: "&cWrites (pay/bank/loan/eco/notes) run on earth only."
+  unknown_subcommand: "&cUnknown subcommand. Use /vault top|balance"
+  earth_offline: "&cEconomy writes are unavailable (earth server offline)."
+  write_timeout: "&cEconomy write timed out waiting for earth. Try again shortly."
+  write_failed: "&cEconomy write failed: &f%error%"
+  disabled_feature: "&c%feature% is disabled on the lobby. Use the earth server."
+  balance_self: "&aYour balance: &6%amount%"
+  balance_other: "&aBalance of &f%player%&a: &6%amount%"
+  top_header: "&6Top money &7(Page %page%/%pages%):"
+  top_line: "&7#%pos% &e%player% &8- &6%amount%"
+  top_empty: "&7No balance data yet."
+  no_permission: "&cYou do not have permission."

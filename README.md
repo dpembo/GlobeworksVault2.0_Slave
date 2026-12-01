@@ -1,6 +1,12 @@
+<p align="center">
+  <a href="https://globeworks.uk">
+    <img src="https://globeworks.uk/images/globeworks.png" alt="Globeworks" width="280">
+  </a>
+</p>
+
 # Vault2Slave
 
-Multiserver companion for [GlobeworksVault2.0](https://github.com/dpembo/GlobeworksVault2.0).
+Multiserver companion for [GlobeworksVault2.0](https://github.com/dpembo/GlobeworksVault2.0), by [Globeworks](https://globeworks.uk).
 
 Install the primary Vault plugin on one server (the economy authority). Install **Vault2Slave** on every other server that should share the same economy. Slaves read balances from the shared MySQL database and forward deposits/withdrawals to the primary via a MySQL RPC queue.
 
